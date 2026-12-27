@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "us-hts-tariff-duty-lookup",
+  "title": "US HTS Tariff & Duty Lookup (USITC)",
+  "description": "Look up US HTS codes, search the Harmonized Tariff Schedule by keyword, estimate US import duty and landed cost (MPF/HMF), and list Special Program Indicator trade programs, using the official USITC HTS.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "generatedBy": "Cursor with Grok 4.7"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 512
+}

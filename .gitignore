@@ -1,0 +1,8 @@
+node_modules/
+dist/
+storage/
+apify_storage/
+data/*.sqlite
+data/*.sqlite-*
+data/raw/
+.env

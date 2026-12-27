@@ -1,0 +1,116 @@
+{
+  "title": "US HTS Tariff & Duty Lookup input",
+  "description": "Choose a mode and fill in the fields for that mode. Use 'batch' to run several operations in one run.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "description": "lookup = find an HTS code; search = keyword search; estimate = estimate US duty; batch_estimate_us_duty = estimate a 1-100 line manifest; programs = list SPI trade programs.",
+      "type": "string",
+      "enum": ["lookup", "search", "estimate", "batch_estimate_us_duty", "programs"],
+      "default": "lookup",
+      "editor": "select"
+    },
+    "code": {
+      "title": "HTS code",
+      "description": "Lookup/estimate: US HTS code, 4-10 digits, dots optional (e.g. 0101.30.00.00, 8712).",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "0101.30.00.00"
+    },
+    "query": {
+      "title": "Search keywords",
+      "description": "Search: words describing the goods, e.g. bicycle, roasted coffee, live horses.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "chapter": {
+      "title": "Chapter filter",
+      "description": "Search: restrict to one HTS chapter (1-99).",
+      "type": "integer",
+      "editor": "number"
+    },
+    "only10Digit": {
+      "title": "Only 10-digit statistical numbers",
+      "description": "Search: return only 10-digit statistical reporting numbers.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "limit": {
+      "title": "Max results",
+      "description": "Search / prefix lookup: maximum results to return.",
+      "type": "integer",
+      "default": 10,
+      "editor": "number"
+    },
+    "offset": {
+      "title": "Offset",
+      "description": "Pagination offset.",
+      "type": "integer",
+      "editor": "number"
+    },
+    "customsValueUsd": {
+      "title": "Customs value (USD)",
+      "description": "Estimate: customs value in US dollars.",
+      "type": "number",
+      "editor": "number",
+      "prefill": 1000
+    },
+    "originCountry": {
+      "title": "Origin country",
+      "description": "Estimate/programs: country of origin, English name or ISO-2 code (e.g. China, CN, Mexico, MX).",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "quantity": {
+      "title": "Quantity",
+      "description": "Estimate: quantity for specific rates per each, head, dozen, liter, etc.",
+      "type": "number",
+      "editor": "number"
+    },
+    "weightKg": {
+      "title": "Weight (kg)",
+      "description": "Estimate: net weight in kilograms for specific rates per kg.",
+      "type": "number",
+      "editor": "number"
+    },
+    "includeMpf": {
+      "title": "Include MPF",
+      "description": "Estimate or batch: include Merchandise Processing Fee.",
+      "type": "boolean",
+      "editor": "checkbox"
+    },
+    "includeHmf": {
+      "title": "Include HMF",
+      "description": "Estimate or batch: include Harbor Maintenance Fee for ocean shipments.",
+      "type": "boolean",
+      "editor": "checkbox"
+    },
+    "additionalTariffPct": {
+      "title": "Additional tariff (%)",
+      "description": "Optional user-supplied Section 301/232/IEEPA/Chapter 99 additional rate on customs value.",
+      "type": "number",
+      "editor": "number"
+    },
+    "items": {
+      "title": "Manifest items",
+      "description": "batch_estimate_us_duty: 1-100 lines, each { htsCode, customsValueUsd, originCountry?, quantity?, weightKg? }.",
+      "type": "array",
+      "editor": "json"
+    },
+    "defaultOriginCountry": {
+      "title": "Default origin country",
+      "description": "batch_estimate_us_duty: origin used when a line omits originCountry.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "batch": {
+      "title": "Batch operations",
+      "description": "Optional list of operations, each an object with the same fields as above.",
+      "type": "array",
+      "editor": "json"
+    }
+  }
+}
