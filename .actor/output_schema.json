@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US HTS Tariff & Duty Lookup results",
+  "description": "Dataset of HTS lookups, keyword searches, duty estimates, batch manifests, and trade-program listings.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "Dataset containing all operation results",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

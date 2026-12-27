@@ -1,0 +1,72 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "index": { "type": "integer", "description": "Operation number within the run (0-based).", "nullable": true, "example": 0 },
+      "ok": { "type": "boolean", "description": "Whether the operation succeeded.", "nullable": true, "example": true },
+      "mode": { "type": "string", "description": "Actor mode.", "nullable": true, "example": "lookup" },
+      "tool": { "type": "string", "description": "Underlying tool name.", "nullable": true, "example": "lookup_hts_code" },
+      "code": { "type": "string", "description": "Matched HTS code.", "nullable": true, "example": "0101.30.00.00" },
+      "full_description": { "type": "string", "description": "Full hierarchical HTS description.", "nullable": true, "example": "Live horses, asses, mules and hinnies: - Asses" },
+      "general_rate": { "type": "string", "description": "Column 1 General (MFN) rate.", "nullable": true, "example": "6.8%" },
+      "special_rate": { "type": "string", "description": "Column 1 Special rate text.", "nullable": true, "example": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)" },
+      "column2_rate": { "type": "string", "description": "Column 2 rate.", "nullable": true, "example": "15%" },
+      "rate": { "type": "string", "description": "Rate applied in an estimate.", "nullable": true, "example": "6.8%" },
+      "customs_value_usd": { "type": "number", "description": "Customs value in USD.", "nullable": true, "example": 1000 },
+      "estimated_duty_usd": { "type": "number", "description": "Estimated base duty in USD.", "nullable": true, "example": 68 },
+      "total_landed_cost_usd": { "type": "number", "description": "Estimated landed cost in USD.", "nullable": true, "example": 1068 },
+      "item_count": { "type": "integer", "description": "Batch item count.", "nullable": true, "example": 2 },
+      "succeeded_count": { "type": "integer", "description": "Successful batch lines.", "nullable": true, "example": 1 },
+      "failed_count": { "type": "integer", "description": "Failed batch lines.", "nullable": true, "example": 1 },
+      "total_customs_value": { "type": "number", "description": "Batch total customs value.", "nullable": true, "example": 1000 },
+      "total_duty": { "type": "number", "description": "Batch total base duty.", "nullable": true, "example": 68 },
+      "total_landed_cost": { "type": "number", "description": "Batch total estimated landed cost.", "nullable": true, "example": 1068 },
+      "result": {
+        "type": "object",
+        "description": "Full structured result.",
+        "nullable": true,
+        "additionalProperties": true,
+        "required": [],
+        "example": { "match_type": "exact" }
+      },
+      "error": {
+        "type": "object",
+        "description": "Structured error when ok is false.",
+        "nullable": true,
+        "additionalProperties": true,
+        "required": [],
+        "example": { "code": "INVALID_CODE", "message": "HTS code is empty." }
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Most important fields at a glance",
+      "transformation": {
+        "fields": ["index", "ok", "mode", "code", "full_description", "general_rate", "rate", "customs_value_usd", "estimated_duty_usd", "total_landed_cost_usd", "item_count", "succeeded_count"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "index": { "label": "#", "format": "number" },
+          "ok": { "label": "OK", "format": "boolean" },
+          "mode": { "label": "Mode", "format": "text" },
+          "code": { "label": "HTS code", "format": "text" },
+          "full_description": { "label": "Full description", "format": "text" },
+          "general_rate": { "label": "General rate", "format": "text" },
+          "rate": { "label": "Applied rate", "format": "text" },
+          "customs_value_usd": { "label": "Value (USD)", "format": "number" },
+          "estimated_duty_usd": { "label": "Est. duty (USD)", "format": "number" },
+          "total_landed_cost_usd": { "label": "Landed cost (USD)", "format": "number" },
+          "item_count": { "label": "Items", "format": "number" },
+          "succeeded_count": { "label": "Succeeded", "format": "number" }
+        }
+      }
+    }
+  }
+}
